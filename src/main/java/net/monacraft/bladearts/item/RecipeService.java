@@ -22,11 +22,25 @@ public final class RecipeService implements Listener {
     public RecipeService(MonaBladeArtsPlugin plugin, BladeItemFactory items) { this.plugin = plugin; this.items = items; }
 
     public void registerAll() {
+        // 18 Core Blades (Slimefun Mechanical Blades are crafted via Slimefun Enhanced Crafting Table)
+        addBlade(BladeType.WOOD, new String[]{" PP", " SP", "S  "}, Map.of('P', Material.OAK_PLANKS, 'S', Material.STICK));
+        addBlade(BladeType.BAMBOO, new String[]{" BB", " SB", "S  "}, Map.of('B', Material.BAMBOO, 'S', Material.STICK));
+        addBladeExact(BladeType.SILVER_BAMBOO, BladeType.BAMBOO, SoulItem.FRAGMENT, Material.IRON_INGOT);
         addBlade(BladeType.NAMELESS, new String[]{" II", " SI", "S  "}, Map.of('I', Material.IRON_INGOT, 'S', Material.STICK));
+        addBladeExact(BladeType.RUSTED, BladeType.NAMELESS, SoulItem.FRAGMENT, Material.COPPER_INGOT);
+        addBladeExact(BladeType.SAKURA, BladeType.NAMELESS, SoulItem.FRAGMENT, Material.CHERRY_SAPLING);
+        addBladeExact(BladeType.RUBY, BladeType.NAMELESS, SoulItem.SOUL, Material.REDSTONE_BLOCK);
         addBladeExact(BladeType.WHITE, BladeType.NAMELESS, SoulItem.SOUL, Material.QUARTZ);
-        addBladeExact(BladeType.CRIMSON, BladeType.WHITE, SoulItem.INGOT, Material.BLAZE_ROD);
+        addBladeExact(BladeType.KITSUNE_WHITE, BladeType.WHITE, SoulItem.SOUL, Material.GOLD_INGOT);
+        addBladeExact(BladeType.KITSUNE_BLACK, BladeType.WHITE, SoulItem.SOUL, Material.OBSIDIAN);
+        addBladeExact(BladeType.FROST, BladeType.WHITE, SoulItem.INGOT, Material.BLUE_ICE);
         addBladeExact(BladeType.GALE, BladeType.WHITE, SoulItem.CRYSTAL, Material.BREEZE_ROD);
-        addBladeExact(BladeType.VOID, BladeType.CRIMSON, SoulItem.TRAPEZOHEDRON, Material.NETHER_STAR);
+        addBladeExact(BladeType.THUNDER, BladeType.GALE, SoulItem.CRYSTAL, Material.LIGHTNING_ROD);
+        addBladeExact(BladeType.CRIMSON, BladeType.WHITE, SoulItem.INGOT, Material.BLAZE_ROD);
+        addBladeExact(BladeType.UMBRA, BladeType.CRIMSON, SoulItem.SPHERE, Material.CRYING_OBSIDIAN);
+        addBladeExact(BladeType.SOLAR, BladeType.CRIMSON, SoulItem.SPHERE, Material.GLOWSTONE);
+        addBladeExact(BladeType.VOID, BladeType.UMBRA, SoulItem.TRAPEZOHEDRON, Material.NETHER_STAR);
+        addBladeExact(BladeType.AETHER, BladeType.SOLAR, SoulItem.TRAPEZOHEDRON, Material.HEART_OF_THE_SEA);
         addSoul(SoulItem.SOUL, SoulItem.FRAGMENT);
         addSoul(SoulItem.INGOT, SoulItem.SOUL);
         addSoul(SoulItem.CRYSTAL, SoulItem.INGOT);

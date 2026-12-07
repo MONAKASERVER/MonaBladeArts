@@ -21,4 +21,11 @@ class CombatMathTest {
         assertEquals(CombatRank.D, CombatRank.fromScore(20));
         assertEquals(CombatRank.SSS, CombatRank.fromScore(640));
     }
+    @Test void rankScalingAndSummonedSwordCount() {
+        assertEquals(6, CombatMath.summonedSwordCount(CombatRank.A));
+        assertEquals(8, CombatMath.summonedSwordCount(CombatRank.S));
+        assertEquals(8, CombatMath.summonedSwordCount(CombatRank.SSS));
+        assertTrue(CombatMath.rankMultiplier(CombatRank.SSS) > CombatMath.rankMultiplier(CombatRank.D));
+        assertEquals(2400, CombatMath.refineDurabilityBonus(200));
+    }
 }

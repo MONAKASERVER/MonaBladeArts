@@ -19,6 +19,11 @@ public final class ClientInputBridge implements PluginMessageListener {
             case "ATTACK" -> combat.attack(player, null);
             case "SUMMON" -> combat.summonedSword(player);
             case "SPECIAL" -> combat.special(player);
+            case "SPIRAL" -> combat.spiralSwords(player);
+            case "STORM" -> combat.stormSwords(player);
+            case "RAIN" -> combat.heavyRainSwords(player);
+            case "BLISTER" -> combat.blisteringSwords(player);
+            case "SUPERSA" -> combat.superSpecial(player);
             default -> { }
         }
     }

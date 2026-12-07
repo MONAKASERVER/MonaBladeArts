@@ -5,7 +5,7 @@ api-version: '1.21'
 authors: [MONAKA SERVER]
 description: Server-authoritative blade combat for MONAKA SERVER
 depend: [Slimefun]
-softdepend: [CraftEngine, MythicMobs, WorldGuard, Floodgate]
+softdepend: [CraftEngine, MythicMobs, WorldGuard, Floodgate, MonaProjectE, InfinityExpansion, InfinityExpansion2]
 commands:
   bladearts:
     aliases: [ba, 刀剣]

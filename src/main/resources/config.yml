@@ -24,6 +24,16 @@ souls:
   maximum: 100
 slimefun-guide:
   enabled: true
+slimefun-mech-addon:
+  enabled: true
+monaprojecte-addon:
+  enabled: true
+infinity-expansion-addon:
+  enabled: true
+sheath:
+  enabled: true
+super-sa:
+  required-kills: 1000
 client-bridge:
   enabled: true
   channel: "monabladearts:input"

@@ -27,8 +27,22 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
     @Override public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
         if (args.length == 0 || args[0].equalsIgnoreCase("guide")) {
             sender.sendMessage(Component.text("刀剣戦闘 操作", NamedTextColor.AQUA));
-            sender.sendMessage(Component.text("左攻撃: 4段連撃 / ダッシュ攻撃: 踏み込み / 空中攻撃: 空中連撃", NamedTextColor.GRAY));
-            sender.sendMessage(Component.text("右クリック: 召喚剣 / スニーク+右クリック: 奥義 / スニーク: 防御・直前防御", NamedTextColor.GRAY));
+            sender.sendMessage(Component.text("刀剣戦闘 操作 (SlashBlade: Resharped 準拠)", NamedTextColor.AQUA));
+            sender.sendMessage(Component.text("左攻撃: 4段連撃 / ダッシュ+攻撃: 突進斬り / 空中攻撃: 空中連撃＆兜割り", NamedTextColor.GRAY));
+            sender.sendMessage(Component.text("右クリック: 幻影剣 / ダッシュ+右: ブリスタリング / 空中+右: ヘビーレイン", NamedTextColor.GRAY));
+            sender.sendMessage(Component.text("Fキー(持ち替え): スパイラル / スニーク+F: ストーム / スニーク+ダッシュ+F: Super SA", NamedTextColor.GRAY));
+            sender.sendMessage(Component.text("スニーク: ロックオン＆防御・見切り / スニーク+右: SA(抜刀剣技) / /ba sheath: 腰鞘切替", NamedTextColor.GRAY));
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("sheath") && sender instanceof Player player) {
+            boolean shown = plugin.sheath().toggle(player);
+            sender.sendMessage(Component.text("腰鞘（3D鞘表示）を " + (shown ? "ON" : "OFF") + " にしました", shown ? NamedTextColor.GREEN : NamedTextColor.GRAY));
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("mode") && sender instanceof Player player) {
+            String msg = plugin.combat().cycleBladeMode(player);
+            if (msg == null) sender.sendMessage(Component.text("抜刀剣をメインハンドに持ってください", NamedTextColor.RED));
+            else sender.sendMessage(Component.text("✦ " + msg, NamedTextColor.GOLD));
             return true;
         }
         if (args[0].equalsIgnoreCase("status") && sender instanceof Player player) {
@@ -61,7 +75,7 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
     }
 
     @Override public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (args.length == 1) return prefix(List.of("guide", "status", "give", "reload"), args[0]);
+        if (args.length == 1) return prefix(List.of("guide", "status", "sheath", "mode", "give", "reload"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) return prefix(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[1]);
         if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
             List<String> ids = new ArrayList<>();

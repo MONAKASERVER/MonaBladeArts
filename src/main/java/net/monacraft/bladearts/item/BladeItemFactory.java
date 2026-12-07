@@ -22,19 +22,27 @@ public final class BladeItemFactory {
         ItemStack stack = craftEngine(type.model(), type.material());
         ItemMeta meta = stack.getItemMeta();
         meta.setItemModel(NamespacedKey.fromString(type.model()));
-        meta.displayName(Component.text(type.displayName(), NamedTextColor.AQUA).decoration(TextDecoration.ITALIC, false));
-        meta.lore(List.of(
-                line("抜刀・納刀・地上/空中連撃対応", NamedTextColor.GRAY),
-                line("基礎威力: " + type.damage(), NamedTextColor.RED),
-                line("耐久: " + type.durability(), NamedTextColor.YELLOW),
-                line("討伐数: 0  /  精錬: +0", NamedTextColor.DARK_AQUA),
-                line("魂量: 0/100", NamedTextColor.LIGHT_PURPLE)));
+        NamedTextColor titleColor = type.isInfinityExpansion() ? NamedTextColor.LIGHT_PURPLE
+                : type.isMonaProjectE() ? NamedTextColor.RED
+                : type.isSlimefunMech() ? NamedTextColor.GOLD : NamedTextColor.AQUA;
+        meta.displayName(Component.text(type.displayName(), titleColor).decoration(TextDecoration.ITALIC, false));
+        meta.lore(buildLore(type, 0, 0, 0, false));
         meta.getPersistentDataContainer().set(keys.id(), PersistentDataType.STRING, type.id());
         meta.getPersistentDataContainer().set(keys.kills(), PersistentDataType.INTEGER, 0);
         meta.getPersistentDataContainer().set(keys.refine(), PersistentDataType.INTEGER, 0);
         meta.getPersistentDataContainer().set(keys.souls(), PersistentDataType.INTEGER, 0);
+        meta.getPersistentDataContainer().set(keys.broken(), PersistentDataType.BYTE, (byte) 0);
         if (meta instanceof Damageable damageable) damageable.setMaxDamage(type.durability());
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+        stack.setItemMeta(meta);
+        return stack;
+    }
+
+    public ItemStack saya(BladeType type) {
+        String model = type.sayaModel();
+        ItemStack stack = craftEngine(model, org.bukkit.Material.STICK);
+        ItemMeta meta = stack.getItemMeta();
+        meta.setItemModel(NamespacedKey.fromString(model));
         stack.setItemMeta(meta);
         return stack;
     }
@@ -66,20 +74,39 @@ public final class BladeItemFactory {
         return stack.getItemMeta().getPersistentDataContainer().getOrDefault(key, PersistentDataType.INTEGER, 0);
     }
 
-    public void setCombatData(ItemStack stack, int kills, int refine, int souls) {
+    public boolean isBroken(ItemStack stack) {
+        if (stack == null || !stack.hasItemMeta()) return false;
+        return stack.getItemMeta().getPersistentDataContainer().getOrDefault(keys.broken(), PersistentDataType.BYTE, (byte) 0) == 1;
+    }
+
+    public void setBroken(ItemStack stack, boolean broken) {
         BladeType type = type(stack);
         if (type == null) return;
         ItemMeta meta = stack.getItemMeta();
-        meta.getPersistentDataContainer().set(keys.kills(), PersistentDataType.INTEGER, Math.max(0, kills));
-        meta.getPersistentDataContainer().set(keys.refine(), PersistentDataType.INTEGER, Math.max(0, refine));
-        meta.getPersistentDataContainer().set(keys.souls(), PersistentDataType.INTEGER, Math.max(0, Math.min(100, souls)));
-        meta.lore(List.of(
-                line("抜刀・納刀・地上/空中連撃対応", NamedTextColor.GRAY),
-                line("基礎威力: " + type.damage(), NamedTextColor.RED),
-                line("耐久: " + type.durability(), NamedTextColor.YELLOW),
-                line("討伐数: " + kills + "  /  精錬: +" + refine, NamedTextColor.DARK_AQUA),
-                line("魂量: " + souls + "/100", NamedTextColor.LIGHT_PURPLE)));
+        meta.getPersistentDataContainer().set(keys.broken(), PersistentDataType.BYTE, (byte) (broken ? 1 : 0));
+        int kills = get(stack, keys.kills());
+        int refine = get(stack, keys.refine());
+        int souls = get(stack, keys.souls());
+        meta.lore(buildLore(type, kills, refine, souls, broken));
         stack.setItemMeta(meta);
+        net.monacraft.bladearts.slimefun.BladeEnergyService.syncChargeLore(stack, type);
+    }
+
+    public void setCombatData(ItemStack stack, int kills, int refine, int souls) {
+        BladeType type = type(stack);
+        if (type == null) return;
+        boolean broken = isBroken(stack);
+        ItemMeta meta = stack.getItemMeta();
+        int safeRefine = Math.max(0, refine);
+        meta.getPersistentDataContainer().set(keys.kills(), PersistentDataType.INTEGER, Math.max(0, kills));
+        meta.getPersistentDataContainer().set(keys.refine(), PersistentDataType.INTEGER, safeRefine);
+        meta.getPersistentDataContainer().set(keys.souls(), PersistentDataType.INTEGER, Math.max(0, Math.min(100, souls)));
+        if (meta instanceof Damageable damageable) {
+            damageable.setMaxDamage(type.durability() + net.monacraft.bladearts.combat.CombatMath.refineDurabilityBonus(safeRefine));
+        }
+        meta.lore(buildLore(type, kills, safeRefine, souls, broken));
+        stack.setItemMeta(meta);
+        net.monacraft.bladearts.slimefun.BladeEnergyService.syncChargeLore(stack, type);
     }
 
     public void damage(ItemStack stack, int amount) {
@@ -94,6 +121,31 @@ public final class BladeItemFactory {
             if (definition != null) return definition.buildBukkitItem();
         } catch (LinkageError | RuntimeException ignored) {}
         return new ItemStack(fallback);
+    }
+    private static List<Component> buildLore(BladeType type, int kills, int refine, int souls, boolean broken) {
+        java.util.ArrayList<Component> lines = new java.util.ArrayList<>();
+        if (broken) {
+            lines.add(line("【破損】金床で耀魂素材と合成して修復可能", NamedTextColor.DARK_RED));
+        }
+        if (type.isInfinityExpansion()) {
+            lines.add(line("[InfinityExpansion 無限刀アドオン]", NamedTextColor.LIGHT_PURPLE));
+        } else if (type.isMonaProjectE()) {
+            lines.add(line("[MonaProjectE 錬金刀アドオン]", NamedTextColor.RED));
+        } else if (type.isSlimefunMech()) {
+            lines.add(line("[Slimefun 機械刀アドオン]", NamedTextColor.AQUA));
+        }
+        lines.add(line("SA: " + type.slashArt().label(), NamedTextColor.GOLD));
+        lines.add(line("SE: " + type.specialEffect().label() + " (要Lv." + type.specialEffect().requiredLevel() + ")", NamedTextColor.GREEN));
+        lines.add(line("基礎威力: " + type.damage() + "  /  最大耐久: " + (type.durability() + net.monacraft.bladearts.combat.CombatMath.refineDurabilityBonus(refine)), NamedTextColor.RED));
+        lines.add(line("討伐数: " + kills + "  /  鍛錬: +" + refine, NamedTextColor.DARK_AQUA));
+        lines.add(line("耀魂: " + souls + "/100", NamedTextColor.LIGHT_PURPLE));
+        if (type.isRechargeable()) {
+            lines.add(line("⚡ 0.0 / " + (int) type.maxEnergyCharge() + " J", NamedTextColor.YELLOW));
+        }
+        if (type.isMonaProjectE()) {
+            lines.add(line("✦ EMC消費: " + type.swingEmcCost() + " / 奥義 " + (type.swingEmcCost() * 16L) + " EMC", NamedTextColor.GOLD));
+        }
+        return lines;
     }
     private static Component line(String text, NamedTextColor color) {
         return Component.text(text, color).decoration(TextDecoration.ITALIC, false);

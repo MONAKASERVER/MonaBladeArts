@@ -1,19 +1,100 @@
 items:
+  monabladearts:blade_wood:
+    material: wooden_sword
+    item_model: monabladearts:blade_wood
+  monabladearts:blade_bamboo:
+    material: wooden_sword
+    item_model: monabladearts:blade_bamboo
+  monabladearts:blade_silver_bamboo:
+    material: iron_sword
+    item_model: monabladearts:blade_silver_bamboo
   monabladearts:blade_nameless:
     material: iron_sword
     item_model: monabladearts:blade_nameless
+  monabladearts:blade_rusted:
+    material: iron_sword
+    item_model: monabladearts:blade_rusted
+  monabladearts:blade_sakura:
+    material: iron_sword
+    item_model: monabladearts:blade_sakura
+  monabladearts:blade_ruby:
+    material: iron_sword
+    item_model: monabladearts:blade_ruby
   monabladearts:blade_white:
     material: diamond_sword
     item_model: monabladearts:blade_white
-  monabladearts:blade_crimson:
-    material: netherite_sword
-    item_model: monabladearts:blade_crimson
+  monabladearts:blade_kitsune_white:
+    material: diamond_sword
+    item_model: monabladearts:blade_kitsune_white
+  monabladearts:blade_kitsune_black:
+    material: diamond_sword
+    item_model: monabladearts:blade_kitsune_black
+  monabladearts:blade_frost:
+    material: diamond_sword
+    item_model: monabladearts:blade_frost
   monabladearts:blade_gale:
     material: diamond_sword
     item_model: monabladearts:blade_gale
+  monabladearts:blade_thunder:
+    material: diamond_sword
+    item_model: monabladearts:blade_thunder
+  monabladearts:blade_crimson:
+    material: netherite_sword
+    item_model: monabladearts:blade_crimson
+  monabladearts:blade_umbra:
+    material: netherite_sword
+    item_model: monabladearts:blade_umbra
+  monabladearts:blade_solar:
+    material: netherite_sword
+    item_model: monabladearts:blade_solar
   monabladearts:blade_void:
     material: netherite_sword
     item_model: monabladearts:blade_void
+  monabladearts:blade_aether:
+    material: netherite_sword
+    item_model: monabladearts:blade_aether
+  monabladearts:blade_mech_vibro:
+    material: iron_sword
+    item_model: monabladearts:blade_mech_vibro
+  monabladearts:blade_mech_thermal:
+    material: diamond_sword
+    item_model: monabladearts:blade_mech_thermal
+  monabladearts:blade_mech_plasma:
+    material: diamond_sword
+    item_model: monabladearts:blade_mech_plasma
+  monabladearts:blade_mech_rail:
+    material: netherite_sword
+    item_model: monabladearts:blade_mech_rail
+  monabladearts:blade_mech_chrono:
+    material: netherite_sword
+    item_model: monabladearts:blade_mech_chrono
+  monabladearts:blade_mech_overdrive:
+    material: netherite_sword
+    item_model: monabladearts:blade_mech_overdrive
+  monabladearts:blade_pe_alchemical:
+    material: netherite_sword
+    item_model: monabladearts:blade_pe_alchemical
+  monabladearts:blade_pe_dark_matter:
+    material: netherite_sword
+    item_model: monabladearts:blade_pe_dark_matter
+  monabladearts:blade_pe_red_matter:
+    material: netherite_sword
+    item_model: monabladearts:blade_pe_red_matter
+  monabladearts:blade_pe_klein_omega:
+    material: netherite_sword
+    item_model: monabladearts:blade_pe_klein_omega
+  monabladearts:blade_inf_void_edge:
+    material: netherite_sword
+    item_model: monabladearts:blade_inf_void_edge
+  monabladearts:blade_inf_singularity:
+    material: netherite_sword
+    item_model: monabladearts:blade_inf_singularity
+  monabladearts:blade_inf_matrix:
+    material: netherite_sword
+    item_model: monabladearts:blade_inf_matrix
+  monabladearts:blade_inf_eternity:
+    material: netherite_sword
+    item_model: monabladearts:blade_inf_eternity
   monabladearts:soul_fragment:
     material: amethyst_shard
     item_model: monabladearts:soul_fragment
@@ -32,3 +113,21 @@ items:
   monabladearts:soul_trapezohedron:
     material: nether_star
     item_model: monabladearts:soul_trapezohedron
+  monabladearts:saya_classic:
+    material: stick
+    item_model: monabladearts:saya_classic
+  monabladearts:saya_white:
+    material: stick
+    item_model: monabladearts:saya_white
+  monabladearts:saya_crimson:
+    material: stick
+    item_model: monabladearts:saya_crimson
+  monabladearts:saya_void:
+    material: stick
+    item_model: monabladearts:saya_void
+  monabladearts:saya_mech:
+    material: stick
+    item_model: monabladearts:saya_mech
+  monabladearts:saya_celestial:
+    material: stick
+    item_model: monabladearts:saya_celestial
