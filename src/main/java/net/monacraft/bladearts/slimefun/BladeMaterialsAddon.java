@@ -47,23 +47,23 @@ public final class BladeMaterialsAddon {
 
         // --- Craftable Metals & Alloys ---
         reg(metals, BladeMaterialItem.RUSTED_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                new ItemStack[]{SlimefunItems.STEEL_INGOT, stack(BladeMaterialItem.GRUDGE_FRAGMENT), null, null, null, null, null, null, null});
+                new ItemStack[]{sf(SlimefunItems.STEEL_INGOT), stack(BladeMaterialItem.GRUDGE_FRAGMENT), null, null, null, null, null, null, null});
         reg(metals, BladeMaterialItem.SAKURA_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, new ItemStack(Material.CHERRY_SAPLING)));
+                cross(sf(SlimefunItems.STEEL_INGOT), new ItemStack(Material.CHERRY_SAPLING)));
         reg(metals, BladeMaterialItem.MOONLIGHT_SILVER, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.SILVER_INGOT, new ItemStack(Material.PHANTOM_MEMBRANE)));
+                cross(sf(SlimefunItems.SILVER_INGOT), new ItemStack(Material.PHANTOM_MEMBRANE)));
         reg(metals, BladeMaterialItem.SHINKO_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
                 surround(stack(BladeMaterialItem.SAKURA_STEEL), stack(BladeMaterialItem.WHITE_FOX_TAIL)));
         reg(metals, BladeMaterialItem.OBSIDIAN_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, new ItemStack(Material.OBSIDIAN)));
+                cross(sf(SlimefunItems.STEEL_INGOT), new ItemStack(Material.OBSIDIAN)));
         reg(metals, BladeMaterialItem.ICE_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, new ItemStack(Material.BLUE_ICE)));
+                cross(sf(SlimefunItems.STEEL_INGOT), new ItemStack(Material.BLUE_ICE)));
         reg(metals, BladeMaterialItem.GALE_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, new ItemStack(Material.BREEZE_ROD)));
+                cross(sf(SlimefunItems.STEEL_INGOT), new ItemStack(Material.BREEZE_ROD)));
         reg(metals, BladeMaterialItem.THUNDER_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, new ItemStack(Material.LIGHTNING_ROD)));
+                cross(sf(SlimefunItems.STEEL_INGOT), new ItemStack(Material.LIGHTNING_ROD)));
         reg(metals, BladeMaterialItem.INFERNO_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, new ItemStack(Material.BLAZE_ROD)));
+                cross(sf(SlimefunItems.STEEL_INGOT), new ItemStack(Material.BLAZE_ROD)));
         reg(metals, BladeMaterialItem.BLOOD_STEEL, RecipeType.ENHANCED_CRAFTING_TABLE,
                 cross(stack(BladeMaterialItem.OBSIDIAN_STEEL), stack(BladeMaterialItem.CRIMSON_CRYSTAL)));
         reg(metals, BladeMaterialItem.HIHIIROKANE, RecipeType.ENHANCED_CRAFTING_TABLE,
@@ -77,31 +77,31 @@ public final class BladeMaterialsAddon {
         reg(metals, BladeMaterialItem.SINGULARITY_MATTER, RecipeType.ENHANCED_CRAFTING_TABLE,
                 cross(stack(BladeMaterialItem.ABYSS_GOD_STEEL), stack(BladeMaterialItem.GRAVITY_CRYSTAL)));
         reg(metals, BladeMaterialItem.ASTRAL_MATTER, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.BLISTERING_INGOT_3, stack(BladeMaterialItem.STAR_CRYSTAL)));
+                cross(sf(SlimefunItems.BLISTERING_INGOT_3), stack(BladeMaterialItem.STAR_CRYSTAL)));
         reg(metals, BladeMaterialItem.INFINIUM_MATTER, RecipeType.ENHANCED_CRAFTING_TABLE,
                 crossCenter(stack(BladeMaterialItem.SINGULARITY_MATTER), stack(BladeMaterialItem.ASTRAL_MATTER), new ItemStack(Material.NETHER_STAR)));
 
         // --- Mechanical Blade Parts ---
         reg(mech, BladeMaterialItem.TITANIUM_ALLOY, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(SlimefunItems.STEEL_INGOT, SlimefunItems.REINFORCED_ALLOY_INGOT));
+                cross(sf(SlimefunItems.STEEL_INGOT), sf(SlimefunItems.REINFORCED_ALLOY_INGOT)));
         reg(mech, BladeMaterialItem.CARBIDE_ALLOY, RecipeType.ENHANCED_CRAFTING_TABLE,
-                cross(stack(BladeMaterialItem.TITANIUM_ALLOY), SlimefunItems.HARDENED_METAL_INGOT));
+                cross(stack(BladeMaterialItem.TITANIUM_ALLOY), sf(SlimefunItems.HARDENED_METAL_INGOT)));
         reg(mech, BladeMaterialItem.VIBRO_OSCILLATOR, RecipeType.ENHANCED_CRAFTING_TABLE,
                 crossCenter(new ItemStack(Material.COPPER_INGOT), new ItemStack(Material.REDSTONE_BLOCK), new ItemStack(Material.AMETHYST_SHARD)));
         reg(mech, BladeMaterialItem.THERMAL_EMITTER, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(stack(BladeMaterialItem.CARBIDE_ALLOY), new ItemStack(Material.BLAZE_ROD), SlimefunItems.HEATING_COIL));
+                crossCenter(stack(BladeMaterialItem.CARBIDE_ALLOY), new ItemStack(Material.BLAZE_ROD), sf(SlimefunItems.HEATING_COIL)));
         reg(mech, BladeMaterialItem.PARTICLE_ACCELERATOR_UNIT, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(new ItemStack(Material.ENDER_PEARL), stack(BladeMaterialItem.CHARGED_PARTICLE_CRYSTAL), SlimefunItems.ELECTRO_MAGNET));
+                crossCenter(new ItemStack(Material.ENDER_PEARL), stack(BladeMaterialItem.CHARGED_PARTICLE_CRYSTAL), sf(SlimefunItems.ELECTRO_MAGNET)));
         reg(mech, BladeMaterialItem.SUPERCONDUCTOR_COIL, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(SlimefunItems.SILVER_INGOT, new ItemStack(Material.COPPER_INGOT), stack(BladeMaterialItem.PERMAFROST_CORE)));
+                crossCenter(sf(SlimefunItems.SILVER_INGOT), new ItemStack(Material.COPPER_INGOT), stack(BladeMaterialItem.PERMAFROST_CORE)));
         reg(mech, BladeMaterialItem.QUANTUM_BOARD, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(new ItemStack(Material.NETHER_STAR), stack(BladeMaterialItem.DIMENSIONAL_CORE), SlimefunItems.ANDROID_MEMORY_CORE));
+                crossCenter(new ItemStack(Material.NETHER_STAR), stack(BladeMaterialItem.DIMENSIONAL_CORE), sf(SlimefunItems.ANDROID_MEMORY_CORE)));
         reg(mech, BladeMaterialItem.HIGH_DENSITY_BATTERY, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(new ItemStack(Material.COPPER_INGOT), new ItemStack(Material.LAPIS_BLOCK), SlimefunItems.BATTERY));
+                crossCenter(new ItemStack(Material.COPPER_INGOT), new ItemStack(Material.LAPIS_BLOCK), sf(SlimefunItems.BATTERY)));
         reg(mech, BladeMaterialItem.INFINITE_COMPUTE_BOARD, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(stack(BladeMaterialItem.QUANTUM_BOARD), stack(BladeMaterialItem.SINGULARITY_MATTER), SlimefunItems.POWER_CRYSTAL));
+                crossCenter(stack(BladeMaterialItem.QUANTUM_BOARD), stack(BladeMaterialItem.SINGULARITY_MATTER), sf(SlimefunItems.POWER_CRYSTAL)));
         reg(mech, BladeMaterialItem.ULTRA_CAPACITOR, RecipeType.ENHANCED_CRAFTING_TABLE,
-                crossCenter(stack(BladeMaterialItem.HIGH_DENSITY_BATTERY), SlimefunItems.CARBONADO, SlimefunItems.POWER_CRYSTAL));
+                crossCenter(stack(BladeMaterialItem.HIGH_DENSITY_BATTERY), sf(SlimefunItems.CARBONADO), sf(SlimefunItems.POWER_CRYSTAL)));
 
         // --- Remaining Drop-only Cores, Cosmic Materials & 9 Boss Law Cores ---
         for (BladeMaterialItem item : BladeMaterialItem.values()) {
@@ -120,7 +120,11 @@ public final class BladeMaterialsAddon {
 
     public ItemStack stack(BladeMaterialItem item) {
         SlimefunItemStack sf = stacks.get(item);
-        return sf != null ? sf.clone() : plugin.items().material(item, 1);
+        return sf != null ? sf.item().clone() : plugin.items().material(item, 1);
+    }
+
+    private static ItemStack sf(SlimefunItemStack stack) {
+        return stack.item();
     }
 
     private void reg(SubItemGroup group, BladeMaterialItem item, RecipeType type, ItemStack[] recipe) {

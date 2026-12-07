@@ -66,9 +66,9 @@ public final class BladeMachinesAddon {
                 rec(16, new ItemStack[]{mat(BladeMaterialItem.HIHIIROKANE, 2), mat(BladeMaterialItem.CELESTIAL_CRYSTAL, 2)}, mat(BladeMaterialItem.CELESTIAL_STEEL, 1))
         );
         new BladeMachineBlock(machines, foundryStack, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.STEEL_INGOT, SlimefunItems.HEATING_COIL, SlimefunItems.STEEL_INGOT,
-                SlimefunItems.ELECTRIC_MOTOR, new ItemStack(Material.BLAST_FURNACE), SlimefunItems.ELECTRIC_MOTOR,
-                SlimefunItems.REDSTONE_ALLOY, SlimefunItems.BATTERY, SlimefunItems.REDSTONE_ALLOY
+                sf(SlimefunItems.STEEL_INGOT), sf(SlimefunItems.HEATING_COIL), sf(SlimefunItems.STEEL_INGOT),
+                sf(SlimefunItems.ELECTRIC_MOTOR), new ItemStack(Material.BLAST_FURNACE), sf(SlimefunItems.ELECTRIC_MOTOR),
+                sf(SlimefunItems.REDSTONE_ALLOY), sf(SlimefunItems.BATTERY), sf(SlimefunItems.REDSTONE_ALLOY)
         }, "MONABLADEARTS_ALLOY_FOUNDRY", new ItemStack(Material.FLINT_AND_STEEL), foundryRecipes)
                 .setCapacity(2048).setEnergyConsumption(64).setProcessingSpeed(1).register(plugin);
 
@@ -94,9 +94,9 @@ public final class BladeMachinesAddon {
                 rec(10, new ItemStack[]{new ItemStack(Material.AMETHYST_SHARD, 4), new ItemStack(Material.OBSIDIAN, 2)}, mat(BladeMaterialItem.VOID_CRYSTAL, 1))
         );
         new BladeMachineBlock(machines, condenserStack, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.ELECTRO_MAGNET, SlimefunItems.REINFORCED_ALLOY_INGOT,
+                sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.ELECTRO_MAGNET), sf(SlimefunItems.REINFORCED_ALLOY_INGOT),
                 soul(SoulItem.INGOT, 1), new ItemStack(Material.AMETHYST_BLOCK), soul(SoulItem.INGOT, 1),
-                SlimefunItems.BATTERY, SlimefunItems.ELECTRIC_MOTOR, SlimefunItems.BATTERY
+                sf(SlimefunItems.BATTERY), sf(SlimefunItems.ELECTRIC_MOTOR), sf(SlimefunItems.BATTERY)
         }, "MONABLADEARTS_SOUL_CONDENSER", new ItemStack(Material.AMETHYST_SHARD), condenserRecipes)
                 .setCapacity(4096).setEnergyConsumption(96).setProcessingSpeed(1).register(plugin);
 
@@ -119,9 +119,9 @@ public final class BladeMachinesAddon {
                 rec(18, new ItemStack[]{mat(BladeMaterialItem.HIGH_DENSITY_BATTERY, 2), qty(SlimefunItems.CARBONADO, 1)}, mat(BladeMaterialItem.ULTRA_CAPACITOR, 1))
         );
         new BladeMachineBlock(machines, assemblerStack, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                mat(BladeMaterialItem.TITANIUM_ALLOY, 1), SlimefunItems.ANDROID_MEMORY_CORE, mat(BladeMaterialItem.TITANIUM_ALLOY, 1),
-                SlimefunItems.ELECTRIC_MOTOR, new ItemStack(Material.SMITHING_TABLE), SlimefunItems.ELECTRIC_MOTOR,
-                SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.POWER_CRYSTAL, SlimefunItems.REINFORCED_ALLOY_INGOT
+                mat(BladeMaterialItem.TITANIUM_ALLOY, 1), sf(SlimefunItems.ANDROID_MEMORY_CORE), mat(BladeMaterialItem.TITANIUM_ALLOY, 1),
+                sf(SlimefunItems.ELECTRIC_MOTOR), new ItemStack(Material.SMITHING_TABLE), sf(SlimefunItems.ELECTRIC_MOTOR),
+                sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.POWER_CRYSTAL), sf(SlimefunItems.REINFORCED_ALLOY_INGOT)
         }, "MONABLADEARTS_MECH_ASSEMBLER", new ItemStack(Material.COMPARATOR), assemblerRecipes)
                 .setCapacity(8192).setEnergyConsumption(192).setProcessingSpeed(1).register(plugin);
 
@@ -144,9 +144,9 @@ public final class BladeMachinesAddon {
                 rec(30, new ItemStack[]{mat(BladeMaterialItem.SINGULARITY_MATTER, 4), mat(BladeMaterialItem.ASTRAL_MATTER, 4)}, mat(BladeMaterialItem.INFINIUM_MATTER, 1))
         );
         new BladeMachineBlock(machines, compressorStack, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.CARBONADO, mat(BladeMaterialItem.QUANTUM_BOARD, 1), SlimefunItems.CARBONADO,
+                sf(SlimefunItems.CARBONADO), mat(BladeMaterialItem.QUANTUM_BOARD, 1), sf(SlimefunItems.CARBONADO),
                 mat(BladeMaterialItem.SUPERCONDUCTOR_COIL, 1), new ItemStack(Material.RESPAWN_ANCHOR), mat(BladeMaterialItem.SUPERCONDUCTOR_COIL, 1),
-                SlimefunItems.POWER_CRYSTAL, mat(BladeMaterialItem.HIGH_DENSITY_BATTERY, 1), SlimefunItems.POWER_CRYSTAL
+                sf(SlimefunItems.POWER_CRYSTAL), mat(BladeMaterialItem.HIGH_DENSITY_BATTERY, 1), sf(SlimefunItems.POWER_CRYSTAL)
         }, "MONABLADEARTS_SINGULARITY_COMPRESSOR", new ItemStack(Material.ENDER_EYE), compressorRecipes)
                 .setCapacity(32768).setEnergyConsumption(512).setProcessingSpeed(1).register(plugin);
 
@@ -167,9 +167,11 @@ public final class BladeMachinesAddon {
         return plugin.items().soul(item, amt);
     }
 
-    private ItemStack qty(ItemStack base, int amt) {
-        ItemStack copy = base.clone();
-        copy.setAmount(amt);
-        return copy;
+    private ItemStack qty(SlimefunItemStack base, int amt) {
+        return base.asQuantity(amt);
+    }
+
+    private static ItemStack sf(SlimefunItemStack stack) {
+        return stack.item();
     }
 }

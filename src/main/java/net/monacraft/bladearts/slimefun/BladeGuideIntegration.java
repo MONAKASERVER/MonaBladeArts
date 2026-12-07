@@ -85,44 +85,44 @@ public final class BladeGuideIntegration {
 
         SlimefunItemStack vibro = sfBlade(BladeType.MECH_VIBRO);
         new RechargeableBladeItem(mechGroup, vibro, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.STEEL_INGOT, SlimefunItems.ELECTRIC_MOTOR, SlimefunItems.STEEL_INGOT,
+                sf(SlimefunItems.STEEL_INGOT), sf(SlimefunItems.ELECTRIC_MOTOR), sf(SlimefunItems.STEEL_INGOT),
                 soulIngot, plugin.items().blade(BladeType.NAMELESS), soulIngot,
-                SlimefunItems.REDSTONE_ALLOY, SlimefunItems.BATTERY, SlimefunItems.REDSTONE_ALLOY
+                sf(SlimefunItems.REDSTONE_ALLOY), sf(SlimefunItems.BATTERY), sf(SlimefunItems.REDSTONE_ALLOY)
         }, BladeType.MECH_VIBRO.maxEnergyCharge()).register(plugin);
 
         SlimefunItemStack thermal = sfBlade(BladeType.MECH_THERMAL);
         new RechargeableBladeItem(mechGroup, thermal, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.HEATING_COIL, SlimefunItems.REDSTONE_ALLOY, SlimefunItems.HEATING_COIL,
-                soulCrystal, vibro, soulCrystal,
-                SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.BATTERY, SlimefunItems.REINFORCED_ALLOY_INGOT
+                sf(SlimefunItems.HEATING_COIL), sf(SlimefunItems.REDSTONE_ALLOY), sf(SlimefunItems.HEATING_COIL),
+                soulCrystal, sf(vibro), soulCrystal,
+                sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.BATTERY), sf(SlimefunItems.REINFORCED_ALLOY_INGOT)
         }, BladeType.MECH_THERMAL.maxEnergyCharge()).register(plugin);
 
         SlimefunItemStack plasma = sfBlade(BladeType.MECH_PLASMA);
         new RechargeableBladeItem(mechGroup, plasma, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.ELECTRO_MAGNET, SlimefunItems.POWER_CRYSTAL, SlimefunItems.ELECTRO_MAGNET,
-                soulCrystal, vibro, soulCrystal,
-                SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.BATTERY, SlimefunItems.REINFORCED_ALLOY_INGOT
+                sf(SlimefunItems.ELECTRO_MAGNET), sf(SlimefunItems.POWER_CRYSTAL), sf(SlimefunItems.ELECTRO_MAGNET),
+                soulCrystal, sf(vibro), soulCrystal,
+                sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.BATTERY), sf(SlimefunItems.REINFORCED_ALLOY_INGOT)
         }, BladeType.MECH_PLASMA.maxEnergyCharge()).register(plugin);
 
         SlimefunItemStack rail = sfBlade(BladeType.MECH_RAIL);
         new RechargeableBladeItem(mechGroup, rail, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.CARBONADO, SlimefunItems.ELECTRO_MAGNET, SlimefunItems.CARBONADO,
-                soulSphere, plasma, soulSphere,
-                SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.ELECTRIC_MOTOR, SlimefunItems.REINFORCED_ALLOY_INGOT
+                sf(SlimefunItems.CARBONADO), sf(SlimefunItems.ELECTRO_MAGNET), sf(SlimefunItems.CARBONADO),
+                soulSphere, sf(plasma), soulSphere,
+                sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.ELECTRIC_MOTOR), sf(SlimefunItems.REINFORCED_ALLOY_INGOT)
         }, BladeType.MECH_RAIL.maxEnergyCharge()).register(plugin);
 
         SlimefunItemStack chrono = sfBlade(BladeType.MECH_CHRONO);
         new RechargeableBladeItem(mechGroup, chrono, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.CARBONADO, SlimefunItems.ANDROID_MEMORY_CORE, SlimefunItems.CARBONADO,
-                soulSphere, plasma, soulSphere,
-                SlimefunItems.POWER_CRYSTAL, SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.POWER_CRYSTAL
+                sf(SlimefunItems.CARBONADO), sf(SlimefunItems.ANDROID_MEMORY_CORE), sf(SlimefunItems.CARBONADO),
+                soulSphere, sf(plasma), soulSphere,
+                sf(SlimefunItems.POWER_CRYSTAL), sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.POWER_CRYSTAL)
         }, BladeType.MECH_CHRONO.maxEnergyCharge()).register(plugin);
 
         SlimefunItemStack overdrive = sfBlade(BladeType.MECH_OVERDRIVE);
         new RechargeableBladeItem(mechGroup, overdrive, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
-                SlimefunItems.POWER_CRYSTAL, SlimefunItems.ANDROID_MEMORY_CORE, SlimefunItems.POWER_CRYSTAL,
-                rail, soulTrap, thermal,
-                SlimefunItems.CARBONADO, SlimefunItems.REINFORCED_ALLOY_INGOT, SlimefunItems.CARBONADO
+                sf(SlimefunItems.POWER_CRYSTAL), sf(SlimefunItems.ANDROID_MEMORY_CORE), sf(SlimefunItems.POWER_CRYSTAL),
+                sf(rail), soulTrap, sf(thermal),
+                sf(SlimefunItems.CARBONADO), sf(SlimefunItems.REINFORCED_ALLOY_INGOT), sf(SlimefunItems.CARBONADO)
         }, BladeType.MECH_OVERDRIVE.maxEnergyCharge()).register(plugin);
 
         return overdrive;
@@ -130,16 +130,16 @@ public final class BladeGuideIntegration {
 
     private void registerMonaProjectEBlades(SubItemGroup projecteGroup) {
         ItemStack philo = resolveAddonItem(new ItemStack(Material.NETHER_STAR), "MONAPROJECTE_PHILOSOPHERS_STONE");
-        ItemStack aeternalis = resolveAddonItem(SlimefunItems.BLISTERING_INGOT_3, "MONAPROJECTE_AETERNALIS_FUEL");
+        ItemStack aeternalis = resolveAddonItem(sf(SlimefunItems.BLISTERING_INGOT_3), "MONAPROJECTE_AETERNALIS_FUEL");
         ItemStack highDust = resolveAddonItem(new ItemStack(Material.REDSTONE_BLOCK), "MONAPROJECTE_HIGH_COVALENCE_DUST");
-        ItemStack darkMatter = resolveAddonItem(SlimefunItems.CARBONADO, "MONAPROJECTE_DARK_MATTER");
-        ItemStack darkBlock = resolveAddonItem(SlimefunItems.REINFORCED_ALLOY_INGOT, "MONAPROJECTE_DARK_MATTER_BLOCK");
+        ItemStack darkMatter = resolveAddonItem(sf(SlimefunItems.CARBONADO), "MONAPROJECTE_DARK_MATTER");
+        ItemStack darkBlock = resolveAddonItem(sf(SlimefunItems.REINFORCED_ALLOY_INGOT), "MONAPROJECTE_DARK_MATTER_BLOCK");
         ItemStack dmSword = resolveAddonItem(new ItemStack(Material.NETHERITE_SWORD), "MONAPROJECTE_DM_SWORD");
-        ItemStack redMatter = resolveAddonItem(SlimefunItems.BLISTERING_INGOT_3, "MONAPROJECTE_RED_MATTER");
-        ItemStack redBlock = resolveAddonItem(SlimefunItems.REINFORCED_ALLOY_INGOT, "MONAPROJECTE_RED_MATTER_BLOCK");
+        ItemStack redMatter = resolveAddonItem(sf(SlimefunItems.BLISTERING_INGOT_3), "MONAPROJECTE_RED_MATTER");
+        ItemStack redBlock = resolveAddonItem(sf(SlimefunItems.REINFORCED_ALLOY_INGOT), "MONAPROJECTE_RED_MATTER_BLOCK");
         ItemStack rmKatar = resolveAddonItem(new ItemStack(Material.NETHERITE_SWORD), "MONAPROJECTE_RM_KATAR", "MONAPROJECTE_RM_SWORD");
-        ItemStack kleinOmega = resolveAddonItem(SlimefunItems.POWER_CRYSTAL, "MONAPROJECTE_KLEIN_STAR_OMEGA", "MONAPROJECTE_KLEIN_STAR_SPHERE");
-        ItemStack arcanaRing = resolveAddonItem(SlimefunItems.POWER_CRYSTAL, "MONAPROJECTE_ARCANA_RING", "MONAPROJECTE_VOID_RING");
+        ItemStack kleinOmega = resolveAddonItem(sf(SlimefunItems.POWER_CRYSTAL), "MONAPROJECTE_KLEIN_STAR_OMEGA", "MONAPROJECTE_KLEIN_STAR_SPHERE");
+        ItemStack arcanaRing = resolveAddonItem(sf(SlimefunItems.POWER_CRYSTAL), "MONAPROJECTE_ARCANA_RING", "MONAPROJECTE_VOID_RING");
         ItemStack soulSphere = plugin.items().soul(SoulItem.SPHERE, 1);
         ItemStack soulTrap = plugin.items().soul(SoulItem.TRAPEZOHEDRON, 1);
 
@@ -155,7 +155,7 @@ public final class BladeGuideIntegration {
         SlimefunItemStack darkBlade = sfBlade(BladeType.PE_DARK_MATTER);
         new SlimefunItem(projecteGroup, darkBlade, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
                 darkMatter, darkBlock, darkMatter,
-                dmSword, alchemical, soulSphere,
+                dmSword, sf(alchemical), soulSphere,
                 darkMatter, darkBlock, darkMatter
         }).register(plugin);
 
@@ -163,7 +163,7 @@ public final class BladeGuideIntegration {
         SlimefunItemStack redBlade = sfBlade(BladeType.PE_RED_MATTER);
         new SlimefunItem(projecteGroup, redBlade, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
                 redMatter, redBlock, redMatter,
-                rmKatar, darkBlade, soulTrap,
+                rmKatar, sf(darkBlade), soulTrap,
                 redMatter, redBlock, redMatter
         }).register(plugin);
 
@@ -171,7 +171,7 @@ public final class BladeGuideIntegration {
         SlimefunItemStack kleinBlade = sfBlade(BladeType.PE_KLEIN_OMEGA);
         new SlimefunItem(projecteGroup, kleinBlade, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
                 redBlock, kleinOmega, redBlock,
-                philo, redBlade, arcanaRing,
+                philo, sf(redBlade), arcanaRing,
                 aeternalis, soulTrap, aeternalis
         }).register(plugin);
     }
@@ -183,11 +183,11 @@ public final class BladeGuideIntegration {
     }
 
     private void registerInfinityBlades(SubItemGroup infinityGroup, SlimefunItemStack overdriveStack) {
-        ItemStack voidIngot = resolveAddonItem(SlimefunItems.CARBONADO, "VOID_INGOT", "IE_VOID_INGOT");
-        ItemStack infiniteIngot = resolveAddonItem(SlimefunItems.REINFORCED_ALLOY_INGOT, "INFINITE_INGOT", "IE_INFINITE_INGOT", "INFINITY_INGOT");
-        ItemStack infiniteCircuit = resolveAddonItem(SlimefunItems.ANDROID_MEMORY_CORE, "INFINITE_CIRCUIT", "IE_INFINITE_CIRCUIT", "INFINITE_CORE");
-        ItemStack infinityMatrix = resolveAddonItem(SlimefunItems.POWER_CRYSTAL, "INFINITY_MATRIX", "IE_INFINITY_MATRIX", "INFINITE_CORE");
-        ItemStack magsteel = resolveAddonItem(SlimefunItems.STEEL_INGOT, "MAGSTEEL", "IE_MAGSTEEL");
+        ItemStack voidIngot = resolveAddonItem(sf(SlimefunItems.CARBONADO), "VOID_INGOT", "IE_VOID_INGOT");
+        ItemStack infiniteIngot = resolveAddonItem(sf(SlimefunItems.REINFORCED_ALLOY_INGOT), "INFINITE_INGOT", "IE_INFINITE_INGOT", "INFINITY_INGOT");
+        ItemStack infiniteCircuit = resolveAddonItem(sf(SlimefunItems.ANDROID_MEMORY_CORE), "INFINITE_CIRCUIT", "IE_INFINITE_CIRCUIT", "INFINITE_CORE");
+        ItemStack infinityMatrix = resolveAddonItem(sf(SlimefunItems.POWER_CRYSTAL), "INFINITY_MATRIX", "IE_INFINITY_MATRIX", "INFINITE_CORE");
+        ItemStack magsteel = resolveAddonItem(sf(SlimefunItems.STEEL_INGOT), "MAGSTEEL", "IE_MAGSTEEL");
         ItemStack soulTrap = plugin.items().soul(SoulItem.TRAPEZOHEDRON, 1);
 
         // 1. 虚無刀《深淵》 (40.0 ATK) — Void Ingot x4 + Magsteel x2 + Soul Trapezohedron x2 + Void Blade
@@ -202,12 +202,12 @@ public final class BladeGuideIntegration {
         SlimefunItemStack singularity = sfBlade(BladeType.INF_SINGULARITY);
         new SlimefunItem(infinityGroup, singularity, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
                 infiniteIngot, infiniteCircuit, infiniteIngot,
-                voidIngot, voidEdge, voidIngot,
+                voidIngot, sf(voidEdge), voidIngot,
                 soulTrap, infiniteCircuit, soulTrap
         }).register(plugin);
 
         // 3. 無限機構刀《マトリクス》 (48.5 ATK, Rechargeable 25,000 J)
-        ItemStack matrixCoreBlade = overdriveStack != null ? overdriveStack : plugin.items().blade(BladeType.AETHER);
+        ItemStack matrixCoreBlade = overdriveStack != null ? sf(overdriveStack) : plugin.items().blade(BladeType.AETHER);
         SlimefunItemStack matrix = sfBlade(BladeType.INF_MATRIX);
         new RechargeableBladeItem(infinityGroup, matrix, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
                 infiniteIngot, infinityMatrix, infiniteIngot,
@@ -219,9 +219,13 @@ public final class BladeGuideIntegration {
         SlimefunItemStack eternity = sfBlade(BladeType.INF_ETERNITY);
         new SlimefunItem(infinityGroup, eternity, RecipeType.ENHANCED_CRAFTING_TABLE, new ItemStack[]{
                 infiniteIngot, infinityMatrix, infiniteIngot,
-                singularity, voidIngot, matrix,
+                sf(singularity), voidIngot, sf(matrix),
                 infiniteIngot, voidIngot, infiniteIngot
         }).register(plugin);
+    }
+
+    private static ItemStack sf(SlimefunItemStack stack) {
+        return stack.item();
     }
 
     private boolean isInfinityExpansionPresent() {
