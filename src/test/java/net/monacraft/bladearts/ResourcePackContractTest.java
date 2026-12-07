@@ -86,6 +86,13 @@ class ResourcePackContractTest {
             assertTrue(Files.isRegularFile(png), "Missing saya texture: " + png);
         }
 
+        for (net.monacraft.bladearts.item.BladeMaterialItem mat : net.monacraft.bladearts.item.BladeMaterialItem.values()) {
+            String mid = "mat_" + mat.id();
+            assertTrue(Files.isRegularFile(Path.of("craftengine-pack", "resourcepack", "assets", "monabladearts", "items", mid + ".json")), "Missing material item def: " + mid);
+            assertTrue(Files.isRegularFile(models.resolve(mid + ".json")), "Missing material model: " + mid);
+            assertTrue(Files.isRegularFile(textures.resolve(mid + ".png")), "Missing material texture: " + mid);
+        }
+
         String base = Files.readString(models.resolve("blade_base.json"));
         for (String transform : List.of("gui", "ground", "fixed", "firstperson_righthand", "thirdperson_righthand")) {
             assertTrue(base.contains("\"" + transform + "\""), "Missing display transform: " + transform);

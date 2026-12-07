@@ -42,8 +42,10 @@ public final class BladeItemFactory {
     }
 
     public ItemStack material(BladeMaterialItem type, int amount) {
-        ItemStack stack = new ItemStack(type.material(), Math.max(1, amount));
+        ItemStack stack = craftEngine(type.model(), type.material());
+        stack.setAmount(Math.max(1, amount));
         ItemMeta meta = stack.getItemMeta();
+        meta.setItemModel(NamespacedKey.fromString(type.model()));
         NamedTextColor color = switch (type.group()) {
             case METAL -> NamedTextColor.GOLD;
             case CORE -> NamedTextColor.AQUA;

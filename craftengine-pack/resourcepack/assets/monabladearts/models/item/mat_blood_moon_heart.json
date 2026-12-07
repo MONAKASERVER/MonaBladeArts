@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "monabladearts:item/mat_blood_moon_heart"
+  }
+}

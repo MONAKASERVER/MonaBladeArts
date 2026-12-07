@@ -131,3 +131,237 @@ items:
   monabladearts:saya_celestial:
     material: stick
     item_model: monabladearts:saya_celestial
+  monabladearts:mat_rusted_steel:
+    material: iron_ingot
+    item_model: monabladearts:mat_rusted_steel
+  monabladearts:mat_sakura_steel:
+    material: pink_dye
+    item_model: monabladearts:mat_sakura_steel
+  monabladearts:mat_moonlight_silver:
+    material: iron_ingot
+    item_model: monabladearts:mat_moonlight_silver
+  monabladearts:mat_shinko_steel:
+    material: gold_ingot
+    item_model: monabladearts:mat_shinko_steel
+  monabladearts:mat_obsidian_steel:
+    material: netherite_ingot
+    item_model: monabladearts:mat_obsidian_steel
+  monabladearts:mat_ice_steel:
+    material: prismarine_shard
+    item_model: monabladearts:mat_ice_steel
+  monabladearts:mat_gale_steel:
+    material: emerald
+    item_model: monabladearts:mat_gale_steel
+  monabladearts:mat_thunder_steel:
+    material: gold_ingot
+    item_model: monabladearts:mat_thunder_steel
+  monabladearts:mat_inferno_steel:
+    material: copper_ingot
+    item_model: monabladearts:mat_inferno_steel
+  monabladearts:mat_blood_steel:
+    material: netherite_ingot
+    item_model: monabladearts:mat_blood_steel
+  monabladearts:mat_hihiirokane:
+    material: gold_ingot
+    item_model: monabladearts:mat_hihiirokane
+  monabladearts:mat_void_steel:
+    material: netherite_ingot
+    item_model: monabladearts:mat_void_steel
+  monabladearts:mat_celestial_steel:
+    material: diamond
+    item_model: monabladearts:mat_celestial_steel
+  monabladearts:mat_abyss_god_steel:
+    material: netherite_ingot
+    item_model: monabladearts:mat_abyss_god_steel
+  monabladearts:mat_singularity_matter:
+    material: echo_shard
+    item_model: monabladearts:mat_singularity_matter
+  monabladearts:mat_astral_matter:
+    material: nether_star
+    item_model: monabladearts:mat_astral_matter
+  monabladearts:mat_infinium_matter:
+    material: nether_star
+    item_model: monabladearts:mat_infinium_matter
+  monabladearts:mat_grudge_fragment:
+    material: flint
+    item_model: monabladearts:mat_grudge_fragment
+  monabladearts:mat_great_grudge_crystal:
+    material: echo_shard
+    item_model: monabladearts:mat_great_grudge_crystal
+  monabladearts:mat_sakura_core:
+    material: pink_petals
+    item_model: monabladearts:mat_sakura_core
+  monabladearts:mat_ruby_gem:
+    material: redstone
+    item_model: monabladearts:mat_ruby_gem
+  monabladearts:mat_ruby_core:
+    material: red_dye
+    item_model: monabladearts:mat_ruby_core
+  monabladearts:mat_moon_core:
+    material: quartz
+    item_model: monabladearts:mat_moon_core
+  monabladearts:mat_white_fox_tail:
+    material: feather
+    item_model: monabladearts:mat_white_fox_tail
+  monabladearts:mat_inari_orb:
+    material: magma_cream
+    item_model: monabladearts:mat_inari_orb
+  monabladearts:mat_black_fox_tail:
+    material: feather
+    item_model: monabladearts:mat_black_fox_tail
+  monabladearts:mat_yasha_orb:
+    material: ender_eye
+    item_model: monabladearts:mat_yasha_orb
+  monabladearts:mat_permafrost_core:
+    material: heart_of_the_sea
+    item_model: monabladearts:mat_permafrost_core
+  monabladearts:mat_wind_feather:
+    material: feather
+    item_model: monabladearts:mat_wind_feather
+  monabladearts:mat_tempest_core:
+    material: wind_charge
+    item_model: monabladearts:mat_tempest_core
+  monabladearts:mat_thunder_core:
+    material: lightning_rod
+    item_model: monabladearts:mat_thunder_core
+  monabladearts:mat_inferno_core:
+    material: blaze_powder
+    item_model: monabladearts:mat_inferno_core
+  monabladearts:mat_crimson_crystal:
+    material: amethyst_shard
+    item_model: monabladearts:mat_crimson_crystal
+  monabladearts:mat_blood_moon_heart:
+    material: nether_wart
+    item_model: monabladearts:mat_blood_moon_heart
+  monabladearts:mat_solar_crystal:
+    material: glowstone_dust
+    item_model: monabladearts:mat_solar_crystal
+  monabladearts:mat_amaterasu_core:
+    material: sunflower
+    item_model: monabladearts:mat_amaterasu_core
+  monabladearts:mat_void_crystal:
+    material: amethyst_shard
+    item_model: monabladearts:mat_void_crystal
+  monabladearts:mat_eclipse_crystal:
+    material: echo_shard
+    item_model: monabladearts:mat_eclipse_crystal
+  monabladearts:mat_dimensional_core:
+    material: ender_eye
+    item_model: monabladearts:mat_dimensional_core
+  monabladearts:mat_celestial_crystal:
+    material: prismarine_crystals
+    item_model: monabladearts:mat_celestial_crystal
+  monabladearts:mat_dragon_scale:
+    material: dragon_breath
+    item_model: monabladearts:mat_dragon_scale
+  monabladearts:mat_yamata_core:
+    material: nether_star
+    item_model: monabladearts:mat_yamata_core
+  monabladearts:mat_titanium_alloy:
+    material: iron_ingot
+    item_model: monabladearts:mat_titanium_alloy
+  monabladearts:mat_carbide_alloy:
+    material: netherite_ingot
+    item_model: monabladearts:mat_carbide_alloy
+  monabladearts:mat_vibro_oscillator:
+    material: repeater
+    item_model: monabladearts:mat_vibro_oscillator
+  monabladearts:mat_thermal_emitter:
+    material: blaze_rod
+    item_model: monabladearts:mat_thermal_emitter
+  monabladearts:mat_particle_accelerator_unit:
+    material: end_rod
+    item_model: monabladearts:mat_particle_accelerator_unit
+  monabladearts:mat_charged_particle_crystal:
+    material: prismarine_crystals
+    item_model: monabladearts:mat_charged_particle_crystal
+  monabladearts:mat_superconductor_coil:
+    material: copper_ingot
+    item_model: monabladearts:mat_superconductor_coil
+  monabladearts:mat_quantum_board:
+    material: comparator
+    item_model: monabladearts:mat_quantum_board
+  monabladearts:mat_spacetime_crystal:
+    material: amethyst_cluster
+    item_model: monabladearts:mat_spacetime_crystal
+  monabladearts:mat_high_density_battery:
+    material: redstone_block
+    item_model: monabladearts:mat_high_density_battery
+  monabladearts:mat_zero_core:
+    material: beacon
+    item_model: monabladearts:mat_zero_core
+  monabladearts:mat_infinite_compute_board:
+    material: recovery_compass
+    item_model: monabladearts:mat_infinite_compute_board
+  monabladearts:mat_ultra_capacitor:
+    material: respawn_anchor
+    item_model: monabladearts:mat_ultra_capacitor
+  monabladearts:mat_matrix_intelligence_core:
+    material: heart_of_the_sea
+    item_model: monabladearts:mat_matrix_intelligence_core
+  monabladearts:mat_alchemy_core:
+    material: magma_cream
+    item_model: monabladearts:mat_alchemy_core
+  monabladearts:mat_dark_matter_core:
+    material: echo_shard
+    item_model: monabladearts:mat_dark_matter_core
+  monabladearts:mat_red_matter_core:
+    material: fire_charge
+    item_model: monabladearts:mat_red_matter_core
+  monabladearts:mat_equivalence_law_core:
+    material: nether_star
+    item_model: monabladearts:mat_equivalence_law_core
+  monabladearts:mat_abyss_crystal:
+    material: amethyst_shard
+    item_model: monabladearts:mat_abyss_crystal
+  monabladearts:mat_compressed_void:
+    material: crying_obsidian
+    item_model: monabladearts:mat_compressed_void
+  monabladearts:mat_lost_world_shard:
+    material: disc_fragment_5
+    item_model: monabladearts:mat_lost_world_shard
+  monabladearts:mat_abyss_king_heart:
+    material: nether_star
+    item_model: monabladearts:mat_abyss_king_heart
+  monabladearts:mat_gravity_crystal:
+    material: ender_pearl
+    item_model: monabladearts:mat_gravity_crystal
+  monabladearts:mat_collapsed_star_shard:
+    material: glowstone_dust
+    item_model: monabladearts:mat_collapsed_star_shard
+  monabladearts:mat_artificial_black_hole:
+    material: ender_eye
+    item_model: monabladearts:mat_artificial_black_hole
+  monabladearts:mat_event_horizon_core:
+    material: nether_star
+    item_model: monabladearts:mat_event_horizon_core
+  monabladearts:mat_star_crystal:
+    material: prismarine_crystals
+    item_model: monabladearts:mat_star_crystal
+  monabladearts:mat_law_core_space:
+    material: ender_eye
+    item_model: monabladearts:mat_law_core_space
+  monabladearts:mat_law_core_time:
+    material: clock
+    item_model: monabladearts:mat_law_core_time
+  monabladearts:mat_law_core_gravity:
+    material: heavy_core
+    item_model: monabladearts:mat_law_core_gravity
+  monabladearts:mat_law_core_energy:
+    material: blaze_powder
+    item_model: monabladearts:mat_law_core_energy
+  monabladearts:mat_law_core_life:
+    material: totem_of_undying
+    item_model: monabladearts:mat_law_core_life
+  monabladearts:mat_law_core_void:
+    material: echo_shard
+    item_model: monabladearts:mat_law_core_void
+  monabladearts:mat_law_core_causality:
+    material: recovery_compass
+    item_model: monabladearts:mat_law_core_causality
+  monabladearts:mat_law_core_infinity:
+    material: nether_star
+    item_model: monabladearts:mat_law_core_infinity
+  monabladearts:mat_genesis_core:
+    material: beacon
+    item_model: monabladearts:mat_genesis_core

@@ -111,6 +111,7 @@ public enum BladeMaterialItem {
 
     public String id() { return id; }
     public String sfId() { return "MONABLADEARTS_MAT_" + name(); }
+    public String model() { return "monabladearts:mat_" + id; }
     public String displayName() { return displayName; }
     public Material material() { return material; }
     public Group group() { return group; }
