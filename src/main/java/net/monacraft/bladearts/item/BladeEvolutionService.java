@@ -181,6 +181,10 @@ public final class BladeEvolutionService implements Listener {
                 Ingredient.mat(BladeMaterialItem.GENESIS_CORE, 1), Ingredient.soul(SoulItem.CRYSTAL, 512))));
     }
 
+    public EvolutionRecipe recipeOf(BladeType target) {
+        return recipes.get(target);
+    }
+
     public List<EvolutionRecipe> evolutionsFrom(BladeType source) {
         List<EvolutionRecipe> out = new ArrayList<>();
         for (EvolutionRecipe r : recipes.values()) {

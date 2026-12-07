@@ -26,13 +26,25 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
     private final MonaBladeArtsPlugin plugin;
     public BladeCommand(MonaBladeArtsPlugin plugin) { this.plugin = plugin; }
     @Override public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
+        if (args.length == 0 && sender instanceof Player player) {
+            plugin.guideBook().openHome(player);
+            return true;
+        }
         if (args.length == 0 || args[0].equalsIgnoreCase("guide")) {
-            sender.sendMessage(Component.text("刀剣戦闘 操作", NamedTextColor.AQUA));
             sender.sendMessage(Component.text("刀剣戦闘 操作 (SlashBlade: Resharped 準拠)", NamedTextColor.AQUA));
             sender.sendMessage(Component.text("左攻撃: 4段連撃 / ダッシュ+攻撃: 突進斬り / 空中攻撃: 空中連撃＆兜割り", NamedTextColor.GRAY));
             sender.sendMessage(Component.text("右クリック: 幻影剣 / ダッシュ+右: ブリスタリング / 空中+右: ヘビーレイン", NamedTextColor.GRAY));
             sender.sendMessage(Component.text("Fキー(持ち替え): スパイラル / スニーク+F: ストーム / スニーク+ダッシュ+F: Super SA", NamedTextColor.GRAY));
-            sender.sendMessage(Component.text("スニーク: ロックオン＆防御・見切り / スニーク+右: SA(抜刀剣技) / /ba evolve: 進化鍛冶台 / /ba mode: モード切替 / /ba sheath: 腰鞘", NamedTextColor.GRAY));
+            sender.sendMessage(Component.text("スニーク: ロックオン＆防御・見切り / スニーク+右: SA / /ba book: ガイドブック / /ba evolve: 進化鍛冶台 / /ba mode: モード切替", NamedTextColor.GRAY));
+            return true;
+        }
+        if ((args[0].equalsIgnoreCase("book") || args[0].equalsIgnoreCase("guidebook")) && sender instanceof Player player) {
+            player.getInventory().addItem(plugin.guideBook().createGuideBook());
+            player.sendMessage(Component.text("✦ MonaBladeArts 抜刀剣ガイドブックを付与しました（右クリックで開けます）", NamedTextColor.AQUA));
+            return true;
+        }
+        if ((args[0].equalsIgnoreCase("menu") || args[0].equalsIgnoreCase("recipe") || args[0].equalsIgnoreCase("recipes")) && sender instanceof Player player) {
+            plugin.guideBook().openHome(player);
             return true;
         }
         if ((args[0].equalsIgnoreCase("evolve") || args[0].equalsIgnoreCase("forge")) && sender instanceof Player player) {
@@ -84,7 +96,7 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
     }
 
     @Override public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (args.length == 1) return prefix(List.of("guide", "evolve", "forge", "status", "sheath", "mode", "give", "reload"), args[0]);
+        if (args.length == 1) return prefix(List.of("book", "menu", "recipe", "guide", "evolve", "forge", "status", "sheath", "mode", "give", "reload"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) return prefix(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[1]);
         if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
             List<String> ids = new ArrayList<>();

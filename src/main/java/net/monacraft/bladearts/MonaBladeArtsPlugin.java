@@ -6,6 +6,7 @@ import net.monacraft.bladearts.combat.ClientInputBridge;
 import net.monacraft.bladearts.combat.CombatEngine;
 import net.monacraft.bladearts.combat.WaistSheathService;
 import net.monacraft.bladearts.item.BladeEvolutionService;
+import net.monacraft.bladearts.item.BladeGuideBookService;
 import net.monacraft.bladearts.item.BladeItemFactory;
 import net.monacraft.bladearts.item.BladeForgeListener;
 import net.monacraft.bladearts.item.RecipeService;
@@ -21,6 +22,7 @@ public final class MonaBladeArtsPlugin extends JavaPlugin implements SlimefunAdd
     private CombatEngine combat;
     private WaistSheathService sheath;
     private BladeEvolutionService evolution;
+    private BladeGuideBookService guideBook;
     private RecipeService recipes;
     private String channel;
 
@@ -31,10 +33,12 @@ public final class MonaBladeArtsPlugin extends JavaPlugin implements SlimefunAdd
         combat = new CombatEngine(this, items, keys);
         sheath = new WaistSheathService(this, items);
         evolution = new BladeEvolutionService(this, items, keys);
+        guideBook = new BladeGuideBookService(this, items, keys, evolution);
         recipes = new RecipeService(this, items);
         getServer().getPluginManager().registerEvents(combat, this);
         getServer().getPluginManager().registerEvents(sheath, this);
         getServer().getPluginManager().registerEvents(evolution, this);
+        getServer().getPluginManager().registerEvents(guideBook, this);
         getServer().getPluginManager().registerEvents(recipes, this);
         getServer().getPluginManager().registerEvents(new BladeForgeListener(items, keys), this);
         recipes.registerAll();
@@ -68,6 +72,7 @@ public final class MonaBladeArtsPlugin extends JavaPlugin implements SlimefunAdd
     public CombatEngine combat() { return combat; }
     public WaistSheathService sheath() { return sheath; }
     public BladeEvolutionService evolution() { return evolution; }
+    public BladeGuideBookService guideBook() { return guideBook; }
     public RecipeService recipes() { return recipes; }
     @Override public JavaPlugin getJavaPlugin() { return this; }
     @Override public String getBugTrackerURL() { return "https://github.com/MONAKASERVER/MonaBladeArts/issues"; }
