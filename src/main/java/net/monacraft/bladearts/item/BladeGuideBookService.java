@@ -40,6 +40,7 @@ public final class BladeGuideBookService implements Listener {
     private static final String TITLE_HOME = "§5✦ §bMonaBladeArts ガイドブック §5✦";
     private static final String TITLE_CAT_PREFIX = "§5✦ §6ガイド: ";
     private static final String TITLE_BLADE_PREFIX = "§5✦ §bレシピ: ";
+    private static final String TITLE_MACHINE_PREFIX = "§5✦ §e加工レシピ: ";
 
     private enum PageKind {
         CORE_BLADES("通常刀・妖刀 (18振り)"),
@@ -50,7 +51,8 @@ public final class BladeGuideBookService implements Listener {
         MAT_CORES("属性結晶・心核 (25種)"),
         MAT_MECH("機械刀パーツ (14種)"),
         MAT_COSMIC("法則核・宇宙素材 (22種)"),
-        SOULS("耀魂素材 (6種)");
+        SOULS("耀魂素材 (6種)"),
+        MACHINES("抜刀鍛造機械・加工レシピ (4機種)");
 
         final String title;
         PageKind(String title) { this.title = title; }
@@ -115,8 +117,10 @@ public final class BladeGuideBookService implements Listener {
         inv.setItem(34, menuIcon(items.material(BladeMaterialItem.LAW_CORE_INFINITY, 1), "法則核・宇宙素材 (22種)", NamedTextColor.LIGHT_PURPLE,
                 "八大法則核・原初核・人工ブラックホール等の神造素材"));
 
-        inv.setItem(40, menuIcon(items.soul(SoulItem.CRYSTAL, 1), "耀魂素材 (6種)", NamedTextColor.LIGHT_PURPLE,
+        inv.setItem(39, menuIcon(items.soul(SoulItem.CRYSTAL, 1), "耀魂素材 (6種)", NamedTextColor.LIGHT_PURPLE,
                 "金床での鍛錬（最大+250）＆破損修復に使用"));
+        inv.setItem(41, menuIcon(new ItemStack(Material.BLAST_FURNACE), "抜刀鍛造機械・加工レシピ (4機種)", NamedTextColor.GOLD,
+                "合金精錬炉・耀魂濃縮機・精密組立機・特異点生成機の全40レシピ"));
         inv.setItem(48, menuIcon(new ItemStack(Material.ANVIL), "抜刀進化・神造鍛冶台を開く", NamedTextColor.GREEN,
                 "手に持っている刀を進化させます (/ba evolve)"));
         inv.setItem(50, menuIcon(new ItemStack(Material.BOOK), "基本操作・コンボ一覧", NamedTextColor.YELLOW,
@@ -182,9 +186,105 @@ public final class BladeGuideBookService implements Listener {
                     if (slot < 45) inv.setItem(slot++, soulInfoIcon(s));
                 }
             }
+            case MACHINES -> {
+                inv.setItem(19, multiLineIcon(new ItemStack(Material.BLAST_FURNACE), "抜刀合金精錬炉 (64 J/t)", NamedTextColor.GOLD,
+                        List.of("特殊鋼・チタン・超硬合金・ヒヒイロカネ等の電動精錬", "収録加工レシピ: 13件", "▶ クリックで加工レシピ一覧を表示")));
+                inv.setItem(21, multiLineIcon(new ItemStack(Material.BREWING_STAND), "耀魂濃縮精製機 (96 J/t)", NamedTextColor.LIGHT_PURPLE,
+                        List.of("耀魂を6→1の25%高効率で自動濃縮＋属性結晶精製", "収録加工レシピ: 11件", "▶ クリックで加工レシピ一覧を表示")));
+                inv.setItem(23, multiLineIcon(new ItemStack(Material.SMITHING_TABLE), "精密機械刀組立機 (192 J/t)", NamedTextColor.AQUA,
+                        List.of("発振器・コイル・量子基板・蓄電池などの機械パーツ組立", "収録加工レシピ: 8件", "▶ クリックで加工レシピ一覧を表示")));
+                inv.setItem(25, multiLineIcon(new ItemStack(Material.RESPAWN_ANCHOR), "超圧縮特異点生成機 (512 J/t)", NamedTextColor.DARK_PURPLE,
+                        List.of("虚無神鋼・特異点物質・人工ブラックホール・無限物質を生成", "収録加工レシピ: 8件", "▶ クリックで加工レシピ一覧を表示")));
+            }
         }
         player.openInventory(inv);
         player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, SoundCategory.PLAYERS, 0.8f, 1.25f);
+    }
+
+    private void openMachineRecipes(Player player, int machineIdx) {
+        String name = switch (machineIdx) {
+            case 0 -> "抜刀合金精錬炉 (64 J/t)";
+            case 1 -> "耀魂濃縮精製機 (96 J/t)";
+            case 2 -> "精密機械刀組立機 (192 J/t)";
+            default -> "超圧縮特異点生成機 (512 J/t)";
+        };
+        Inventory inv = Bukkit.createInventory(null, 54, Component.text(TITLE_MACHINE_PREFIX + name));
+        fillTopBottom(inv);
+        inv.setItem(4, menuIcon(new ItemStack(Material.ARROW), "↩ 機械一覧へ戻る", NamedTextColor.YELLOW, "抜刀鍛造機械一覧へ戻ります"));
+
+        int slot = 9;
+        switch (machineIdx) {
+            case 0 -> {
+                inv.setItem(slot++, procIcon(BladeMaterialItem.RUSTED_STEEL, 6, "鋼鉄インゴット×2 + 怨念の欠片×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.SAKURA_STEEL, 6, "鋼鉄インゴット×2 + 桜の苗木×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.MOONLIGHT_SILVER, 6, "銀インゴット×2 + ファントムの皮膜×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.OBSIDIAN_STEEL, 8, "鋼鉄インゴット×2 + 黒曜石×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.ICE_STEEL, 8, "鋼鉄インゴット×2 + 青氷×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.GALE_STEEL, 8, "鋼鉄インゴット×2 + ブリーズロッド×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.THUNDER_STEEL, 8, "鋼鉄インゴット×2 + 避雷針×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.INFERNO_STEEL, 8, "鋼鉄インゴット×2 + ブレイズロッド×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.TITANIUM_ALLOY, 10, "鋼鉄インゴット×2 + 強化合金インゴット×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.CARBIDE_ALLOY, 12, "チタン合金×2 + 硬化金属インゴット×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.HIHIIROKANE, 14, "金ブロック×1 + 太陽の結晶×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.VOID_STEEL, 14, "呪血鋼×2 + 虚空結晶×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.CELESTIAL_STEEL, 16, "ヒヒイロカネ×2 + 天界結晶×2"));
+            }
+            case 1 -> {
+                inv.setItem(slot++, procSoulIcon(SoulItem.FRAGMENT, 6, "アメジストの欠片×4 + 石炭×4"));
+                inv.setItem(slot++, procSoulIcon(SoulItem.SOUL, 8, "小さな耀魂×6 (25%高効率)"));
+                inv.setItem(slot++, procSoulIcon(SoulItem.INGOT, 10, "耀魂×6 (25%高効率)"));
+                inv.setItem(slot++, procSoulIcon(SoulItem.CRYSTAL, 12, "耀魂インゴット×6 (25%高効率)"));
+                inv.setItem(slot++, procSoulIcon(SoulItem.SPHERE, 14, "耀魂結晶×6 (25%高効率)"));
+                inv.setItem(slot++, procSoulIcon(SoulItem.TRAPEZOHEDRON, 18, "耀魂宝珠×6 (25%高効率)"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.RUBY_GEM, 6, "レッドストーンブロック×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.CHARGED_PARTICLE_CRYSTAL, 8, "プリズマリンクリスタル×4 + レッドストーン×4"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.SPACETIME_CRYSTAL, 10, "アメジストの塊×2 + エンダーパール×4"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.SOLAR_CRYSTAL, 8, "グロウストーン×4 + 金インゴット×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.VOID_CRYSTAL, 10, "アメジストの欠片×4 + 黒曜石×2"));
+            }
+            case 2 -> {
+                inv.setItem(slot++, procIcon(BladeMaterialItem.VIBRO_OSCILLATOR, 8, "銅インゴット×4 + アメジストの欠片×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.THERMAL_EMITTER, 10, "超硬合金×2 + ヒーティングコイル×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.PARTICLE_ACCELERATOR_UNIT, 12, "電磁石×2 + 荷電粒子結晶×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.SUPERCONDUCTOR_COIL, 12, "銀インゴット×4 + 永久氷核×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.HIGH_DENSITY_BATTERY, 10, "銅インゴット×4 + バッテリー×2"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.QUANTUM_BOARD, 16, "アンドロイドメモリコア×1 + 次元の心核×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.INFINITE_COMPUTE_BOARD, 20, "量子演算基板×2 + パワークリスタル×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.ULTRA_CAPACITOR, 18, "高密度蓄電池×2 + カーボナード×1"));
+            }
+            default -> {
+                inv.setItem(slot++, procIcon(BladeMaterialItem.ABYSS_GOD_STEEL, 16, "虚空鋼×4 + 深淵結晶×4"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.COMPRESSED_VOID, 14, "虚空結晶×8 + 黒曜石×8"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.GRAVITY_CRYSTAL, 14, "エンダーパール×8 + 黒曜石×8"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.SINGULARITY_MATTER, 20, "虚無神鋼×4 + 超圧縮重力結晶×4"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.ARTIFICIAL_BLACK_HOLE, 24, "圧縮虚空物質×4 + 超圧縮重力結晶×4"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.STAR_CRYSTAL, 16, "プリズマリンクリスタル×8 + ネザースター×1"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.ASTRAL_MATTER, 20, "ブリスタリングインゴットIII×4 + 星辰結晶×4"));
+                inv.setItem(slot++, procIcon(BladeMaterialItem.INFINIUM_MATTER, 30, "特異点物質×4 + 星辰物質×4"));
+            }
+        }
+        player.openInventory(inv);
+        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, SoundCategory.PLAYERS, 0.8f, 1.35f);
+    }
+
+    private ItemStack procIcon(BladeMaterialItem out, int sec, String inputText) {
+        ItemStack icon = items.material(out, 1);
+        ItemMeta meta = icon.getItemMeta();
+        meta.lore(List.of(
+                line("入力: " + inputText, NamedTextColor.YELLOW),
+                line("加工時間: " + sec + "秒  /  出力: 1個", NamedTextColor.AQUA)));
+        icon.setItemMeta(meta);
+        return icon;
+    }
+
+    private ItemStack procSoulIcon(SoulItem out, int sec, String inputText) {
+        ItemStack icon = items.soul(out, 1);
+        ItemMeta meta = icon.getItemMeta();
+        meta.lore(List.of(
+                line("入力: " + inputText, NamedTextColor.YELLOW),
+                line("加工時間: " + sec + "秒  /  出力: 1個", NamedTextColor.LIGHT_PURPLE)));
+        icon.setItemMeta(meta);
+        return icon;
     }
 
     private void openBladeDetail(Player player, BladeType blade) {
@@ -264,7 +364,8 @@ public final class BladeGuideBookService implements Listener {
                 case 30 -> openCategory(player, PageKind.MAT_CORES);
                 case 32 -> openCategory(player, PageKind.MAT_MECH);
                 case 34 -> openCategory(player, PageKind.MAT_COSMIC);
-                case 40 -> openCategory(player, PageKind.SOULS);
+                case 39 -> openCategory(player, PageKind.SOULS);
+                case 41 -> openCategory(player, PageKind.MACHINES);
                 case 48 -> evolution.openEvolutionGui(player);
                 case 50 -> {
                     player.closeInventory();
@@ -277,8 +378,23 @@ public final class BladeGuideBookService implements Listener {
 
         if (title.contains("ガイド:")) {
             if (slot == 4) { openHome(player); return; }
+            if (title.contains("抜刀鍛造機械")) {
+                switch (slot) {
+                    case 19 -> openMachineRecipes(player, 0);
+                    case 21 -> openMachineRecipes(player, 1);
+                    case 23 -> openMachineRecipes(player, 2);
+                    case 25 -> openMachineRecipes(player, 3);
+                    default -> {}
+                }
+                return;
+            }
             BladeType blade = items.type(clicked);
             if (blade != null) openBladeDetail(player, blade);
+            return;
+        }
+
+        if (title.contains("加工レシピ:")) {
+            if (slot == 4) openCategory(player, PageKind.MACHINES);
             return;
         }
 
