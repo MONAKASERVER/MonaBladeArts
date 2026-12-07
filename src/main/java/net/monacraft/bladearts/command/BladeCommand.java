@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.monacraft.bladearts.MonaBladeArtsPlugin;
 import net.monacraft.bladearts.combat.CombatRank;
+import net.monacraft.bladearts.item.BladeMaterialItem;
 import net.monacraft.bladearts.item.BladeType;
 import net.monacraft.bladearts.item.SoulItem;
 import org.bukkit.Bukkit;
@@ -31,7 +32,11 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(Component.text("左攻撃: 4段連撃 / ダッシュ+攻撃: 突進斬り / 空中攻撃: 空中連撃＆兜割り", NamedTextColor.GRAY));
             sender.sendMessage(Component.text("右クリック: 幻影剣 / ダッシュ+右: ブリスタリング / 空中+右: ヘビーレイン", NamedTextColor.GRAY));
             sender.sendMessage(Component.text("Fキー(持ち替え): スパイラル / スニーク+F: ストーム / スニーク+ダッシュ+F: Super SA", NamedTextColor.GRAY));
-            sender.sendMessage(Component.text("スニーク: ロックオン＆防御・見切り / スニーク+右: SA(抜刀剣技) / /ba sheath: 腰鞘切替", NamedTextColor.GRAY));
+            sender.sendMessage(Component.text("スニーク: ロックオン＆防御・見切り / スニーク+右: SA(抜刀剣技) / /ba evolve: 進化鍛冶台 / /ba mode: モード切替 / /ba sheath: 腰鞘", NamedTextColor.GRAY));
+            return true;
+        }
+        if ((args[0].equalsIgnoreCase("evolve") || args[0].equalsIgnoreCase("forge")) && sender instanceof Player player) {
+            plugin.evolution().openEvolutionGui(player);
             return true;
         }
         if (args[0].equalsIgnoreCase("sheath") && sender instanceof Player player) {
@@ -66,6 +71,10 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
             ItemStack result = null;
             if (blade != null) result = plugin.items().blade(blade);
             if (result == null) for (SoulItem soul : SoulItem.values()) if (soul.id().equalsIgnoreCase(id)) { result = plugin.items().soul(soul, amount); break; }
+            if (result == null) {
+                BladeMaterialItem mat = BladeMaterialItem.byId(id);
+                if (mat != null) result = plugin.items().material(mat, amount);
+            }
             if (result == null) { sender.sendMessage(Component.text("不明なアイテムIDです", NamedTextColor.RED)); return true; }
             target.getInventory().addItem(result);
             sender.sendMessage(Component.text(target.getName() + "へ付与しました", NamedTextColor.GREEN));
@@ -75,12 +84,13 @@ public final class BladeCommand implements CommandExecutor, TabCompleter {
     }
 
     @Override public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
-        if (args.length == 1) return prefix(List.of("guide", "status", "sheath", "mode", "give", "reload"), args[0]);
+        if (args.length == 1) return prefix(List.of("guide", "evolve", "forge", "status", "sheath", "mode", "give", "reload"), args[0]);
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) return prefix(Bukkit.getOnlinePlayers().stream().map(Player::getName).toList(), args[1]);
         if (args.length == 3 && args[0].equalsIgnoreCase("give")) {
             List<String> ids = new ArrayList<>();
             Arrays.stream(BladeType.values()).map(BladeType::id).forEach(ids::add);
             Arrays.stream(SoulItem.values()).map(SoulItem::id).forEach(ids::add);
+            Arrays.stream(BladeMaterialItem.values()).map(BladeMaterialItem::id).forEach(ids::add);
             return prefix(ids, args[2]);
         }
         return List.of();

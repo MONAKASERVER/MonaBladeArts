@@ -32,10 +32,74 @@ public final class BladeItemFactory {
         meta.getPersistentDataContainer().set(keys.refine(), PersistentDataType.INTEGER, 0);
         meta.getPersistentDataContainer().set(keys.souls(), PersistentDataType.INTEGER, 0);
         meta.getPersistentDataContainer().set(keys.broken(), PersistentDataType.BYTE, (byte) 0);
+        meta.getPersistentDataContainer().set(keys.bladeUuid(), PersistentDataType.STRING, java.util.UUID.randomUUID().toString());
+        meta.getPersistentDataContainer().set(keys.createdAt(), PersistentDataType.LONG, System.currentTimeMillis());
+        meta.getPersistentDataContainer().set(keys.evolutionHistory(), PersistentDataType.STRING, type.displayName());
         if (meta instanceof Damageable damageable) damageable.setMaxDamage(type.durability());
         meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
         stack.setItemMeta(meta);
         return stack;
+    }
+
+    public ItemStack material(BladeMaterialItem type, int amount) {
+        ItemStack stack = new ItemStack(type.material(), Math.max(1, amount));
+        ItemMeta meta = stack.getItemMeta();
+        NamedTextColor color = switch (type.group()) {
+            case METAL -> NamedTextColor.GOLD;
+            case CORE -> NamedTextColor.AQUA;
+            case MECH -> NamedTextColor.YELLOW;
+            case COSMIC -> NamedTextColor.LIGHT_PURPLE;
+            case LAW_CORE -> NamedTextColor.RED;
+        };
+        meta.displayName(Component.text(type.displayName(), color).decoration(TextDecoration.ITALIC, false));
+        meta.lore(List.of(
+                line(type.group() == BladeMaterialItem.Group.LAW_CORE
+                        ? "【法則核】クラフト・EMC変換・複製不可"
+                        : "MonaBladeArts 抜刀鍛造素材", NamedTextColor.GRAY)));
+        meta.getPersistentDataContainer().set(keys.id(), PersistentDataType.STRING, type.id());
+        stack.setItemMeta(meta);
+        return stack;
+    }
+
+    /**
+     * Evolves a blade to the target BladeType while inheriting 100% of KillCount, ProudSoul,
+     * Refine, Enchantments, UUID, Original Owner, Creation Date, and Evolution History.
+     */
+    public ItemStack evolveBlade(ItemStack source, BladeType target, String ownerName) {
+        ItemStack evolved = blade(target);
+        if (source == null || !source.hasItemMeta()) return evolved;
+
+        int kills = get(source, keys.kills());
+        int refine = get(source, keys.refine());
+        int souls = get(source, keys.souls());
+        var srcPdc = source.getItemMeta().getPersistentDataContainer();
+        String uuid = srcPdc.getOrDefault(keys.bladeUuid(), PersistentDataType.STRING, java.util.UUID.randomUUID().toString());
+        long createdAt = srcPdc.getOrDefault(keys.createdAt(), PersistentDataType.LONG, System.currentTimeMillis());
+        String origOwner = srcPdc.getOrDefault(keys.originalOwner(), PersistentDataType.STRING, ownerName);
+        String history = srcPdc.getOrDefault(keys.evolutionHistory(), PersistentDataType.STRING, "");
+        String nextHistory = history.isEmpty() ? target.displayName() : (history + " → " + target.displayName());
+
+        // Inherit all enchantments
+        source.getEnchantments().forEach((ench, lvl) -> evolved.addUnsafeEnchantment(ench, lvl));
+
+        ItemMeta meta = evolved.getItemMeta();
+        var dstPdc = meta.getPersistentDataContainer();
+        dstPdc.set(keys.bladeUuid(), PersistentDataType.STRING, uuid);
+        dstPdc.set(keys.createdAt(), PersistentDataType.LONG, createdAt);
+        dstPdc.set(keys.originalOwner(), PersistentDataType.STRING, origOwner);
+        dstPdc.set(keys.evolutionHistory(), PersistentDataType.STRING, nextHistory);
+        dstPdc.set(keys.broken(), PersistentDataType.BYTE, (byte) 0);
+        if (meta instanceof Damageable d) {
+            d.setMaxDamage(target.durability() + net.monacraft.bladearts.combat.CombatMath.refineDurabilityBonus(refine));
+            d.setDamage(0);
+        }
+        evolved.setItemMeta(meta);
+
+        setCombatData(evolved, kills, refine, souls);
+        if (target.isRechargeable()) {
+            net.monacraft.bladearts.slimefun.BladeEnergyService.recharge(evolved, target.maxEnergyCharge());
+        }
+        return evolved;
     }
 
     public ItemStack saya(BladeType type) {
@@ -100,7 +164,7 @@ public final class BladeItemFactory {
         int safeRefine = Math.max(0, refine);
         meta.getPersistentDataContainer().set(keys.kills(), PersistentDataType.INTEGER, Math.max(0, kills));
         meta.getPersistentDataContainer().set(keys.refine(), PersistentDataType.INTEGER, safeRefine);
-        meta.getPersistentDataContainer().set(keys.souls(), PersistentDataType.INTEGER, Math.max(0, Math.min(100, souls)));
+        meta.getPersistentDataContainer().set(keys.souls(), PersistentDataType.INTEGER, Math.max(0, Math.min(10_000_000, souls)));
         if (meta instanceof Damageable damageable) {
             damageable.setMaxDamage(type.durability() + net.monacraft.bladearts.combat.CombatMath.refineDurabilityBonus(safeRefine));
         }
@@ -138,7 +202,7 @@ public final class BladeItemFactory {
         lines.add(line("SE: " + type.specialEffect().label() + " (要Lv." + type.specialEffect().requiredLevel() + ")", NamedTextColor.GREEN));
         lines.add(line("基礎威力: " + type.damage() + "  /  最大耐久: " + (type.durability() + net.monacraft.bladearts.combat.CombatMath.refineDurabilityBonus(refine)), NamedTextColor.RED));
         lines.add(line("討伐数: " + kills + "  /  鍛錬: +" + refine, NamedTextColor.DARK_AQUA));
-        lines.add(line("耀魂: " + souls + "/100", NamedTextColor.LIGHT_PURPLE));
+        lines.add(line("耀魂: " + souls, NamedTextColor.LIGHT_PURPLE));
         if (type.isRechargeable()) {
             lines.add(line("⚡ 0.0 / " + (int) type.maxEnergyCharge() + " J", NamedTextColor.YELLOW));
         }

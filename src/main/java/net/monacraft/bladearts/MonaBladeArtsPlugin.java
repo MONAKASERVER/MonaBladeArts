@@ -5,6 +5,7 @@ import net.monacraft.bladearts.command.BladeCommand;
 import net.monacraft.bladearts.combat.ClientInputBridge;
 import net.monacraft.bladearts.combat.CombatEngine;
 import net.monacraft.bladearts.combat.WaistSheathService;
+import net.monacraft.bladearts.item.BladeEvolutionService;
 import net.monacraft.bladearts.item.BladeItemFactory;
 import net.monacraft.bladearts.item.BladeForgeListener;
 import net.monacraft.bladearts.item.RecipeService;
@@ -19,6 +20,7 @@ public final class MonaBladeArtsPlugin extends JavaPlugin implements SlimefunAdd
     private BladeItemFactory items;
     private CombatEngine combat;
     private WaistSheathService sheath;
+    private BladeEvolutionService evolution;
     private RecipeService recipes;
     private String channel;
 
@@ -28,9 +30,11 @@ public final class MonaBladeArtsPlugin extends JavaPlugin implements SlimefunAdd
         items = new BladeItemFactory(keys);
         combat = new CombatEngine(this, items, keys);
         sheath = new WaistSheathService(this, items);
+        evolution = new BladeEvolutionService(this, items, keys);
         recipes = new RecipeService(this, items);
         getServer().getPluginManager().registerEvents(combat, this);
         getServer().getPluginManager().registerEvents(sheath, this);
+        getServer().getPluginManager().registerEvents(evolution, this);
         getServer().getPluginManager().registerEvents(recipes, this);
         getServer().getPluginManager().registerEvents(new BladeForgeListener(items, keys), this);
         recipes.registerAll();
@@ -63,6 +67,7 @@ public final class MonaBladeArtsPlugin extends JavaPlugin implements SlimefunAdd
     public BladeItemFactory items() { return items; }
     public CombatEngine combat() { return combat; }
     public WaistSheathService sheath() { return sheath; }
+    public BladeEvolutionService evolution() { return evolution; }
     public RecipeService recipes() { return recipes; }
     @Override public JavaPlugin getJavaPlugin() { return this; }
     @Override public String getBugTrackerURL() { return "https://github.com/MONAKASERVER/MonaBladeArts/issues"; }

@@ -20,8 +20,8 @@ guard:
 souls:
   summoned-sword-cost: 5
   special-cost: 30
-  gain-per-kill: 3
-  maximum: 100
+  gain-per-kill: 10
+  maximum: 10000000
 slimefun-guide:
   enabled: true
 slimefun-mech-addon:
