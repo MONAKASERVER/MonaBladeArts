@@ -16,7 +16,7 @@ Implemented:
 - Slimefun `Rechargeable` energy integration (Joules) for all Mechanical Blades & `INF_MATRIX` (+20%–25% Overdrive output & zero durability loss when charged)
 - MonaProjectE live EMC consumption integration (`ProjectEDatabase.transact`) for all four Alchemy Blades (+25%–30% EMC-amplified damage & zero durability loss with ledger logging)
 - Multi-frame 3D slash ribbon animations, interpolated ItemDisplay phantom blades (summoned swords, combo afterimages, orbiting special blades), plunge shockwaves, and just-guard parry rings
-- Slimefun nested categories, crafting recipes, Mechanical Blade tier, runtime-detected MonaProjectE alchemy tier (16.5-36 base ATK), and InfinityExpansion endgame tier (40-53 base ATK)
+- Slimefun nested categories, crafting recipes, 78 custom forging materials with pixel-art textures, 4 Slimefun electric `AContainer` processing machines (`抜刀合金精錬炉`, `耀魂濃縮精製機`, `精密機械刀組立機`, `超圧縮特異点生成機`), Mechanical Blade tier, runtime-detected MonaProjectE alchemy tier (16.5-36 base ATK), and InfinityExpansion endgame tier (40-53 base ATK)
 - Optional validated client input channel
 
 Known limitation:

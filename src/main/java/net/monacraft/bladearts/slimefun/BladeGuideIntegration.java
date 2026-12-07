@@ -67,7 +67,9 @@ public final class BladeGuideIntegration {
             ItemStack[] recipe = type == SoulItem.FRAGMENT ? new ItemStack[0] : new ItemStack[]{unit, unit, unit, unit, new ItemStack(Material.AMETHYST_BLOCK), unit, unit, unit, unit};
             new SlimefunItem(souls, display, type == SoulItem.FRAGMENT ? RecipeType.NULL : table, recipe).register(plugin);
         }
-        new BladeMaterialsAddon(plugin).register(root);
+        BladeMaterialsAddon materialsAddon = new BladeMaterialsAddon(plugin);
+        materialsAddon.register(root);
+        new BladeMachinesAddon(plugin, materialsAddon).register(root);
         plugin.getLogger().info("Registered 18 core blades"
                 + (mechEnabled ? " + 6 Slimefun mech blades" : "")
                 + (projecteEnabled ? " + 4 MonaProjectE alchemy blades" : "")
